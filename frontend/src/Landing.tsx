@@ -11,7 +11,7 @@ export default function Landing(){
  const availability=groups.map(group=>({group,units:data?.groups?.find((x:any)=>x.Blood_Group===group.replace('−','-'))?.count||0}));
  return <div className="landing">
   <header className="landing-nav">
-   <Link to="/dashboard" className="landing-brand"><Droplets size={34} fill="currentColor" strokeWidth={1.5}/><span>HEMALINK</span></Link>
+   <Link to="/dashboard" className="landing-brand"><span>HEMALINK</span></Link>
    <nav><a href="#how-it-works">How it works</a><Link to="/blood-units">Find blood</Link><Link to="/requests">For hospitals</Link><a href="#about">About</a></nav>
    <div className="landing-nav-actions"><Link to="/donors" className="admin-link">Admin portal</Link><Link to="/donors?new=1" className="landing-btn landing-btn-primary nav-donate">Become a donor</Link></div>
   </header>
