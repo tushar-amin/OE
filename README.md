@@ -1,5 +1,11 @@
 # Hemora — Blood Bank Management System
 
+
+
+run this in ps 
+
+npx -y concurrently -k "npm run dev --prefix backend" "npm run dev --prefix frontend"
+
 A full-stack MySQL-backed project based on the supplied `Blood_Bank_Management_System.sql` design. It retains the 12 source tables, names, key constraints, ENUMs and sample rows. The initializer intentionally excludes the source script's `DROP DATABASE`, query demonstrations, data-changing demonstrations, and test allocation. It creates `BloodBankDB` only if missing, creates missing tables, inserts the source sample rows with duplicate-safe inserts, installs the four source indexes, the allocation trigger, and `sp_bank_stock_report`.
 
 ## Requirements
