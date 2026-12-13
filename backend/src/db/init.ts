@@ -1,7 +1,7 @@
 import 'dotenv/config';import fs from 'node:fs';import path from 'node:path';import mysql from 'mysql2/promise';
 const schemaPath=path.resolve(process.cwd(),'../database/schema.sql');
 const seedPath=path.resolve(process.cwd(),'../database/seed.sql');
-const c=await mysql.createConnection({host:process.env.DB_HOST||'localhost',port:Number(process.env.DB_PORT||3306),user:process.env.DB_USER||'root',password:process.env.DB_PASSWORD||'',multipleStatements:true});
+const c=await mysql.createConnection({host:process.env.DB_HOST||'localhost',port:Number(process.env.DB_PORT||3306),user:process.env.DB_USER||'root',password:process.env.DB_PASSWORD||'',allowPublicKeyRetrieval:true,multipleStatements:true});
 // Idempotent and non-destructive: create the DB only when absent; execute individual DDL/seed statements.
 await c.query(`CREATE DATABASE IF NOT EXISTS \`${process.env.DB_NAME||'BloodBankDB'}\``);await c.changeUser({database:process.env.DB_NAME||'BloodBankDB'});
 await c.query(fs.readFileSync(schemaPath,'utf8'));
