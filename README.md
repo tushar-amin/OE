@@ -38,7 +38,7 @@ A full-stack MySQL-backed project based on the supplied `Blood_Bank_Management_S
    npm run dev
    ```
 
-5. Open <http://localhost:5173>. The REST API is at <http://localhost:4000/api>; `/api/health` checks the database connection.
+5. Open <http://localhost:5173>. Admin demo sign-in uses `bbms.admin` / `9638520741` (configurable with `BBMS_ADMIN_USERNAME` and `BBMS_ADMIN_PASSWORD` in `backend/.env`). Select Hospital for the demo hospital sign-in: `hospital.demo` / `123456` (configurable with `BBMS_HOSPITAL_USERNAME` and `BBMS_HOSPITAL_PASSWORD`). The profile button opens the account menu and Log out. The REST API is at <http://localhost:4000/api>; `/api/health` checks the database connection.
 
 The initializer is repeatable and non-destructive to existing rows. It does not reset the database or overwrite existing sample rows. To start over for a class demonstration, take a MySQL backup first and reset the database manually only when you deliberately want a clean seed.
 
